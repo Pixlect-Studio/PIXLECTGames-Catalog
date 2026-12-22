@@ -23,6 +23,7 @@ SOURCES = {
     'portal': 'portal.html', 'pvz': 'pvz.html', 'quest': 'platformer.html', 'racer': 'racer.html',
     'pong': 'pong.html', 'cycles': 'cycles.html',
 }
+FIXED_TIME = (2026, 1, 1, 0, 0, 0)   # fixed zip timestamps so unchanged games rebuild byte-for-byte
 MANIFEST_KEYS = ('id', 'name', 'version', 'studio', 'genre', 'desc', 'controls', 'players', 'map', 'map2')
 
 
@@ -40,11 +41,15 @@ def build(game):
     out = HERE / game['package']
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        z.writestr('address.json', json.dumps(manifest, indent=2))
-        z.writestr('index.html', html)
-        z.write(HERE / game['cover'], 'cover.png')
+        def put(name, data):
+            info = zipfile.ZipInfo(name, FIXED_TIME)
+            info.compress_type = zipfile.ZIP_DEFLATED
+            z.writestr(info, data)
+        put('address.json', json.dumps(manifest, indent=2))
+        put('index.html', html)
+        put('cover.png', (HERE / game['cover']).read_bytes())
         for asset in local_assets(html):
-            z.write(GAMES / asset, asset)
+            put(asset, (GAMES / asset).read_bytes())
     data = out.read_bytes()
     game['bytes'] = len(data)
     game['sha256'] = hashlib.sha256(data).hexdigest()
