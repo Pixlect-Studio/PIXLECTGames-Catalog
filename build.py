@@ -20,8 +20,10 @@ GAMES = HERE.parent / 'games'
 # catalog id -> source html in ../games
 SOURCES = {
     'voxel': 'voxel.html', 'cubes': 'cubes.html', 'racer3d': 'racer3d.html', 'shooter': 'shooter.html',
-    'portal': 'portal.html', 'pvz': 'pvz.html', 'quest': 'platformer.html', 'racer': 'racer.html',
+    'quest': 'platformer.html', 'racer': 'racer.html',
     'pong': 'pong.html', 'cycles': 'cycles.html',
+    'voxelbox': 'voxelbox.html', 'geocrash': 'geocrash.html', 'teleportal': 'teleportal.html', 'pixeltube': 'pixeltube.html',
+    'blaster': 'blaster.html', 'dungeon': 'dungeon.html', 'snake': 'snake.html', 'bricks': 'bricks.html', 'skyhop': 'skyhop.html',
 }
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)   # fixed zip timestamps so unchanged games rebuild byte-for-byte
 MANIFEST_KEYS = ('id', 'name', 'version', 'studio', 'genre', 'desc', 'controls', 'players', 'map', 'map2')
