@@ -24,6 +24,7 @@ SOURCES = {
     'pong': 'pong.html', 'cycles': 'cycles.html',
     'voxelbox': 'voxelbox.html', 'geocrash': 'geocrash.html', 'teleportal': 'teleportal.html', 'pixeltube': 'pixeltube.html',
     'blaster': 'blaster.html', 'dungeon': 'dungeon.html', 'snake': 'snake.html', 'bricks': 'bricks.html', 'skyhop': 'skyhop.html',
+    'bloxz': 'bloxz.html', 'merge': 'merge.html', 'mines': 'mines.html', 'puck': 'puck.html', 'rocks': 'rocks.html',
 }
 FIXED_TIME = (2026, 1, 1, 0, 0, 0)   # fixed zip timestamps so unchanged games rebuild byte-for-byte
 MANIFEST_KEYS = ('id', 'name', 'version', 'studio', 'genre', 'desc', 'controls', 'players', 'map', 'map2')
